@@ -1,0 +1,22 @@
+version: '3'
+
+services:
+  goaccess:
+    image: allinurl/goaccess:latest
+    volumes:
+      - ./html:/html
+      - ./access_log:/logs:ro
+    command: >
+      --log-format=COMBINED
+      -o /html/report.html
+      -a
+      -f /logs/access.log
+  
+  webserver:
+    image: nginx:alpine
+    ports:
+      - "0.0.0.0:8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+    depends_on:
+      - goaccess
